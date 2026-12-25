@@ -2,8 +2,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'subhub_christmas_popup_seen';
-  const IMAGES = ['christmas.jpg', 'christmasb.jpg'];
+  const STORAGE_KEY = 'subhub_christmas_popup';
+  const IMAGES = ['/app/christmas.jpg', '/app/christmasb.jpg'];
   const SLIDE_INTERVAL = 4500;
   const CELEBRATION_INTERVAL = 2000;
   const CELEBRATION_DURATION = 1850;
