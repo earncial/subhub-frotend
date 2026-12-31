@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<title>Update SubHub</title>
+<style>
+  :root{color-scheme:light;--bg:#fff;--ink:#0B1220;--blue:#00AAFF;--muted:#556077;--line:#E3E8F2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Roboto,sans-serif;
+    min-height:100vh;display:flex;justify-content:center;
+    padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+  main{width:100%;max-width:400px;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:10px;font-size:32px;font-weight:900;letter-spacing:-.02em}
+  .brand img{width:55px;height:55px;object-fit:contain}
+  .brand span{color:var(--blue)}
+  .hero{margin:auto 0;padding:40px 0}
+  h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}
+  p{color:var(--muted)}
+  .btn{display:block;width:100%;text-align:center;border-radius:12px;padding:16px;font:700 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+  .primary{background:var(--blue);color:#fff;margin-top:28px}
+  .ghost{background:none;color:var(--ink);border:1px solid var(--line);margin-top:12px}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .help{border-top:1px solid var(--line);padding-top:20px}
+  .help h2{font-size:15px;margin-bottom:8px}
+  .help ol{color:var(--muted);padding-left:20px;font-size:14px}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .langs button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #link{display:block;color:var(--muted);font-size:13px;margin-top:10px;overflow-wrap:anywhere;user-select:all}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/logo.png" alt="" onerror="this.remove()"><div>Sub<span>Hub</span></div></div>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-l="en">English</button>
+    <button type="button" data-l="ha">Hausa</button>
+    <button type="button" data-l="yo">Yorùbá</button>
+    <button type="button" data-l="ig">Igbo</button>
+  </nav>
+
+  <section class="hero">
+    <h1 data-k="title">Update SubHub to continue</h1>
+    <p data-k="body">We have moved to subhub.ng with a new app. This version no longer works. Your account and wallet stay with you, and you only need to sign in again.</p>
+    <a class="btn primary" data-k="update" href="https://play.google.com/store/apps/details?id=ng.subhub">Update on Google Play</a>
+    <button class="btn ghost" id="copy" type="button" data-k="copy">Copy update link</button>
+  </section>
+
+  <section class="help">
+    <h2 data-k="help">Button not opening?</h2>
+    <ol>
+      <li data-k="s1">Open the Play Store on your phone.</li>
+      <li data-k="s2">Search for SubHub.</li>
+      <li data-k="s3">Tap Update.</li>
+    </ol>
+    <span id="link">https://play.google.com/store/apps/details?id=ng.subhub</span>
+  </section>
+</main>
+<script>
+  var T = {
+    en: {title:'Update SubHub to continue', body:'We have moved to subhub.ng with a new app. This version no longer works. Your account and wallet stay with you, and you only need to sign in again.', update:'Update on Google Play', copy:'Copy update link', help:'Button not opening?', s1:'Open the Play Store on your phone.', s2:'Search for SubHub.', s3:'Tap Update.', done:'Link copied', hold:'Press and hold the link below to copy'},
+    ha: {title:'Sabunta SubHub don ci gaba', body:'Mun koma subhub.ng tare da sabon app. Wannan tsohon app ya daina aiki. Account da wallet dinka suna nan, sai dai za ka sake shiga.', update:'Sabunta a Google Play', copy:'Kwafi link din', help:'Button din bai bude ba?', s1:'Bude Play Store a wayarka.', s2:'Nemi SubHub.', s3:'Danna Update.', done:'An kwafi link din', hold:'Danna ka rike link din da ke kasa don kwafa'},
+    yo: {title:'Ṣe àtúnṣe SubHub láti tẹ̀síwájú', body:'A ti kó lọ sí subhub.ng pẹ̀lú app tuntun. App àtijọ́ yìí kò ṣiṣẹ́ mọ́. Account àti wallet rẹ ṣì wà, o kàn nílò láti wọlé lẹ́ẹ̀kansí.', update:'Ṣe àtúnṣe lórí Google Play', copy:'Da link náà kọ', help:'Ṣé bọ́tìnì náà kò ṣí?', s1:'Ṣí Play Store lórí fóònù rẹ.', s2:'Wá SubHub.', s3:'Tẹ Update.', done:'A ti da link náà kọ', hold:'Tẹ̀ link ìsàlẹ̀ mọ́lẹ̀ láti dà á kọ'},
+    ig: {title:'Melite SubHub ka ị gaa nʼihu', body:'Anyị akwagala na subhub.ng na app ọhụrụ. App ochie a anaghịzi arụ ọrụ. Akaụntụ gị na wallet gị ka dị, naanị ị ga abanye ọzọ.', update:'Melite na Google Play', copy:'Detuo link ahụ', help:'Bọtịnụ ahụ anaghị emepe?', s1:'Mepee Play Store na ekwentị gị.', s2:'Chọọ SubHub.', s3:'Pịa Update.', done:'Edetuola link ahụ', hold:'Pịdebe link dị nʼokpuru ka i detuo ya'}
+  };
+  var lang = (navigator.language || 'en').slice(0, 2);
+  try { lang = localStorage.getItem('sh_lang') || lang; } catch (e) {}
+  if (!T[lang]) lang = 'en';
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-k]').forEach(function (el) { el.textContent = T[l][el.getAttribute('data-k')]; });
+    document.querySelectorAll('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l); });
+    try { localStorage.setItem('sh_lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-l]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-l')); });
+  });
+  setLang(lang);
+  var btn = document.getElementById('copy');
+  var link = document.getElementById('link');
+  btn.addEventListener('click', function () {
+    var range = document.createRange();
+    range.selectNodeContents(link);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    btn.textContent = ok ? T[lang].done : T[lang].hold;
+  });
+</script>
+</body>
+</html>
